@@ -11,7 +11,7 @@ body {
 }
 
 /* Custom scrollbar */
-::-webkit-scrollbar {
+body::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
@@ -26,7 +26,7 @@ body {
 }
 
 /* Subtle glow effects */
-.glow-emerald {
+.glow-red {
   box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
 }
 
@@ -50,6 +50,9 @@ body {
 .hover-pulse:hover {
   animation: pulse 1.5s infinite;
 }
+
+
+
 
 @keyframes pulse {
   0%,
@@ -110,3 +113,4 @@ body {
     animation: none !important;
   }
 }
+

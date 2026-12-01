@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from "react";
 import {
   Github,
   Linkedin,
-  Twitter,
   Mail,
   ExternalLink,
   Code2,
@@ -15,7 +14,7 @@ import {
   Send,
   Menu,
   X,
-  Instagram,
+  
   
 } from "lucide-react";
 import { FaTelegram } from "react-icons/fa";
@@ -78,7 +77,7 @@ const PROJECTS = [
     tags: ["Python", "Django", "JavaScript", "Bootstrap"],
     link: "#",
     github: "https://github.com/Krypton-sat",
-    gradient: "from-emerald-500 to-teal-600",
+    gradient: "from-red-500 to-teal-600",
   },
   {
     title: "CS50 Projects Repository",
@@ -110,7 +109,7 @@ function CursorBlink() {
     <span
       className={`inline-block w-[3px] h-[1.1em] align-middle ml-[2px] ${
         show ? "opacity-100" : "opacity-0"
-      } bg-emerald-400 rounded-sm`}
+      } bg-red-300 rounded-sm`}
     />
   );
 }
@@ -150,11 +149,11 @@ function TerminalLine({
       ref={ref}
       onMouseEnter={() => setActiveLine(text)}
       className="font-mono text-sm leading-loose transition-colors duration-150"
-      style={{ color: visible ? "#a3e635" : "#1a1a2e" }}
+      style={{ color: visible ? "#cc331f" : "#160c0c" }}
     >
       {visible && (
         <>
-          <span className="text-slate-500 select-none mr-3">$</span>
+          <span className="text-rose-200 select-none mr-3">$</span>
           {text.slice(0, charIndex)}
           {charIndex < text.length && <CursorBlink />}
         </>
@@ -184,24 +183,25 @@ function TypingTerminal() {
   return (
     <div
       ref={containerRef}
-      className="rounded-xl overflow-hidden border border-slate-700/60 shadow-2xl shadow-emerald-900/20"
+      className="rounded-xl overflow-hidden border border-red-950/60 shadow-2xl shadow-red-900/20"
     >
       {/* Title bar */}
-      <div className="flex items-center gap-2 px-4 py-3 bg-slate-800/80 border-b border-slate-700/60">
+      <div className="flex items-center gap-2 px-4 py-3 bg-[#1a0d10]/90 border-b border-red-950/60">
         <div className="w-3 h-3 rounded-full bg-red-500/80" />
         <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
         <div className="w-3 h-3 rounded-full bg-green-500/80" />
-        <span className="ml-3 text-xs text-slate-500 font-mono">
+        <span className="ml-3 text-xs text-zinc-500 font-mono">
           Krypton-sat@dev ~ /about
         </span>
       </div>
+
       {/* Terminal body */}
       <div
-        className="p-5 bg-slate-950/70 backdrop-blur-sm min-h-[320px] max-h-[320px] overflow-y-auto"
+        className="p-5 bg-zinc-950/90 backdrop-blur-sm min-h-[320px] max-h-[320px] overflow-y-auto terminal-scrollbar"
         onMouseLeave={() => setActiveLine("")}
       >
         {activeLine && (
-          <div className="mb-3 text-xs text-emerald-400/60 font-mono">
+          <div className="mb-3 text-xs text-red-400/60 font-mono">
             <span className="text-slate-500">→ hover:</span> {activeLine}
           </div>
         )}
@@ -215,7 +215,7 @@ function TypingTerminal() {
           />
         ))}
         <div className="mt-2">
-          <span className="font-mono text-sm text-slate-500">$</span>
+          <span className="font-mono text-sm text-rose-200">$</span>
           <CursorBlink />
         </div>
       </div>
@@ -241,7 +241,7 @@ function SkillCard({
       onMouseLeave={() => setHovered(false)}
       className={`relative rounded-xl border p-5 transition-all duration-300 cursor-default ${
         hovered
-          ? "border-emerald-500/50 bg-slate-800/60 shadow-lg shadow-emerald-900/20"
+          ? "border-red-500/50 bg-slate-800/60 shadow-lg shadow-red-900/20"
           : "border-slate-700/50 bg-slate-800/30"
       }`}
       style={{ animationDelay: `${index * 100}ms` }}
@@ -250,8 +250,8 @@ function SkillCard({
         <div
           className={`p-2 rounded-lg transition-colors duration-300 ${
             hovered
-              ? "bg-emerald-500/20 text-emerald-400"
-              : "bg-slate-700/50 text-slate-400"
+              ? "bg-red-500/20 text-red-400"
+              : "bg-slate-700/50 text-zinc-200"
           }`}
         >
           <Icon size={18} />
@@ -264,8 +264,8 @@ function SkillCard({
             key={item}
             className={`px-3 py-1 rounded-full text-xs font-mono transition-all duration-300 ${
               hovered
-                ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                : "bg-slate-700/40 text-slate-400 border border-slate-600/30"
+                ? "bg-red-500/15 text-red-300 border border-red-500/30"
+                : "bg-slate-700/40 text-zinc-200 border border-slate-600/30"
             }`}
           >
             {item}
@@ -304,36 +304,36 @@ function ProjectCard({
       <div className="p-6">
         <div className="flex items-start justify-between mb-4">
           <div className="p-2.5 rounded-lg bg-slate-700/40">
-            <Code2 size={22} className="text-emerald-400" />
+            <Code2 size={22} className="text-red-400" />
           </div>
           <div className="flex gap-2">
             <a
               href={project.github}
-              className="p-2 rounded-lg text-slate-500 hover:text-emerald-400 hover:bg-slate-700/50 transition-colors"
+              className="p-2 rounded-lg text-slate-500 hover:text-red-400 hover:bg-slate-700/50 transition-colors"
               aria-label="GitHub"
             >
               <Github size={16} />
             </a>
             <a
               href={project.link}
-              className="p-2 rounded-lg text-slate-500 hover:text-emerald-400 hover:bg-slate-700/50 transition-colors"
+              className="p-2 rounded-lg text-slate-500 hover:text-red-400 hover:bg-slate-700/50 transition-colors"
               aria-label="Live demo"
             >
               <ExternalLink size={16} />
             </a>
           </div>
         </div>
-        <h3 className="text-lg font-bold text-slate-100 mb-2 group-hover:text-emerald-300 transition-colors">
+        <h3 className="text-lg font-bold text-slate-100 mb-2 group-hover:text-red-300 transition-colors">
           {project.title}
         </h3>
-        <p className="text-slate-400 text-sm leading-relaxed mb-4">
+        <p className="text-zinc-200 text-sm leading-relaxed mb-4">
           {project.description}
         </p>
         <div className="flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-700/50 text-slate-400 border border-slate-600/30"
+              className="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-700/50 text-zinc-200 border border-slate-600/30"
             >
               {tag}
             </span>
@@ -347,7 +347,7 @@ function ProjectCard({
 function StatBadge({ value, label }: { value: string; label: string }) {
   return (
     <div className="text-center">
-      <div className="text-3xl font-bold text-emerald-400 font-mono">
+      <div className="text-3xl font-bold text-red-400 font-mono">
         {value}
       </div>
       <div className="text-xs text-slate-500 mt-1 uppercase tracking-wider">
@@ -380,7 +380,7 @@ function Navbar() {
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <a
           href="#top"
-          className="flex items-center gap-2 text-emerald-400 font-mono font-bold text-lg hover:text-emerald-300 transition-colors"
+          className="flex items-center gap-2 text-red-400 font-mono font-bold text-lg hover:text-red-300 transition-colors"
         >
           <Terminal size={18} />
           <span>./Krypton-sat</span>
@@ -392,14 +392,14 @@ function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-slate-400 hover:text-emerald-400 transition-colors font-mono"
+              className="text-sm text-rose-200 hover:text-red-400 transition-colors font-mono"
             >
               {link.label}
             </a>
           ))}
           <a
             href="#contact"
-            className="px-4 py-2 rounded-lg bg-emerald-500/15 text-emerald-400 text-sm font-mono border border-emerald-500/30 hover:bg-emerald-500/25 transition-all"
+            className="px-4 py-2 rounded-lg bg-rose-200/15 text-red-400 text-sm font-mono border border-red-200/30 hover:bg-rose-900/25 transition-all"
           >
             Let&#39;s Talk
           </a>
@@ -407,7 +407,7 @@ function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden text-slate-400 hover:text-emerald-400"
+          className="md:hidden text-slate-100 hover:text-red-400"
           onClick={() => setMobileOpen(!mobileOpen)}
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -422,7 +422,7 @@ function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="block text-slate-400 hover:text-emerald-400 transition-colors font-mono text-sm"
+              className="block text-zinc-200 hover:text-red-400 transition-colors font-mono text-sm"
             >
               {link.label}
             </a>
@@ -452,19 +452,19 @@ function HeroSection() {
       <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
         {/* Left: text */}
         <div>
-          <div className="font-mono text-emerald-400 text-sm mb-4 tracking-widest uppercase">
+          <div className="font-mono text-red-400 text-sm mb-4 tracking-widest uppercase">
             &lt;hello world /&gt;
           </div>
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-slate-100 leading-[1.1] mb-6">
             Building the{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-rose-200">
               future
             </span>
             ,
             <br />
             one commit at a time.
           </h1>
-          <p className="text-slate-400 text-lg leading-relaxed mb-8 max-w-lg">
+          <p className="text-zinc-200 text-lg leading-relaxed mb-8 max-w-lg">
             I&#39;m a software developer & Cybersecurity Student, Building web applications with Python, 
             and Django, JavaScript, and React. Currently focused on Web Security and learning
             through PortSwigger Web Security Academy. Curious by nature, always learning,
@@ -473,14 +473,14 @@ function HeroSection() {
           <div className="flex flex-wrap gap-4">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-emerald-500 text-slate-950 font-semibold text-sm hover:bg-emerald-400 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-red-500 text-slate-950 font-semibold text-sm hover:bg-red-400 transition-colors"
             >
               <Zap size={16} />
               View Projects
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-700 text-slate-300 font-semibold text-sm hover:border-emerald-500/50 hover:text-emerald-400 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-slate-700 text-slate-300 font-semibold text-sm hover:border-red-500/50 hover:text-red-400 transition-colors"
             >
               <Send size={16} />
               Get in Touch
@@ -508,7 +508,7 @@ function HeroSection() {
         </span>
         <ChevronDown
           size={18}
-          className="animate-bounce text-emerald-500/60"
+          className="animate-bounce text-red-500/60"
         />
       </div>
     </section>
@@ -541,13 +541,13 @@ function AboutSection() {
 
           {/* Text content */}
           <div>
-            <div className="font-mono text-emerald-400 text-sm mb-3">
+            <div className="font-mono text-red-400 text-sm mb-3">
               &lt;about /&gt;
             </div>
             <h2 className="text-4xl font-bold text-slate-100 mb-6">
               Who is behind the keyboard?
             </h2>
-            <div className="space-y-4 text-slate-400 leading-relaxed">
+            <div className="space-y-4 text-zinc-200 leading-relaxed">
               <p>
                 I&#39;m a passionate software developer with over 2 years of
                 experience, build web applications, break them ethically, and make them more secure.
@@ -574,7 +574,7 @@ function AboutSection() {
                 (tag) => (
                   <span
                     key={tag}
-                    className="px-4 py-2 rounded-full text-sm font-mono bg-slate-800/60 text-slate-400 border border-slate-700/50"
+                    className="px-4 py-2 rounded-full text-sm font-mono bg-slate-800/60 text-zinc-200 border border-slate-700/50"
                   >
                     {tag}
                   </span>
@@ -593,13 +593,13 @@ function SkillsSection() {
     <section className="py-24 relative" id="skills">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16">
-          <div className="font-mono text-emerald-400 text-sm mb-3">
+          <div className="font-mono text-red-400 text-sm mb-3">
             &lt;skills /&gt;
           </div>
           <h2 className="text-4xl font-bold text-slate-100 mb-4">
             My Tech Arsenal
           </h2>
-          <p className="text-slate-400 max-w-xl mx-auto">
+          <p className="text-zinc-200 max-w-xl mx-auto">
             Tools and technologies I use to bring ideas to life. Always
             learning, always building.
           </p>
@@ -619,13 +619,13 @@ function ProjectsSection() {
     <section className="py-24 relative" id="projects">
       <div className="max-w-6xl mx-auto px-6">
         <div className="text-center mb-16">
-          <div className="font-mono text-emerald-400 text-sm mb-3">
+          <div className="font-mono text-red-400 text-sm mb-3">
             &lt;projects /&gt;
           </div>
           <h2 className="text-4xl font-bold text-slate-100 mb-4">
             Featured Work
           </h2>
-          <p className="text-slate-400 max-w-xl mx-auto">
+          <p className="text-zinc-200 max-w-xl mx-auto">
             A selection of projects I&#39;ve built. Each one taught me
             something new and pushed me to grow as a developer.
           </p>
@@ -652,13 +652,13 @@ function ContactSection() {
     <section className="py-24 relative" id="contact">
       <div className="max-w-2xl mx-auto px-6">
         <div className="text-center mb-12">
-          <div className="font-mono text-emerald-400 text-sm mb-3">
+          <div className="font-mono text-red-400 text-sm mb-3">
             &lt;contact /&gt;
           </div>
           <h2 className="text-4xl font-bold text-slate-100 mb-4">
             Let&#39;s Work Together
           </h2>
-          <p className="text-slate-400">
+          <p className="text-zinc-200">
             Got a project in mind? Want to collaborate? I&#39;d love to hear
             from you.
           </p>
@@ -671,7 +671,7 @@ function ContactSection() {
               key={s.label}
               href={s.href}
               aria-label={s.label}
-              className="p-3 rounded-lg bg-slate-800/50 border border-slate-700/50 text-slate-500 hover:text-emerald-400 hover:border-emerald-500/40 transition-all"
+              className="p-3 rounded-lg bg-slate-800/50 border border-slate-700/50 text-slate-500 hover:text-red-400 hover:border-red-500/40 transition-all"
             >
               <s.icon size={18} />
             </a>
@@ -785,7 +785,7 @@ const getEscapeTransform = (
       className="fixed inset-0 z-0 overflow-hidden"
       style={{
         background:
-          "radial-gradient(120% 80% at 50% 0%, #0a1230 0%, #05070f 55%, #02040a 100%)",
+          "radial-gradient(ellipse at 100% 0%, #991b2b 0%,#3b1119 35%, #16090d 70%,#080808 100%)",
       }}
     >
       {/* Moving grid */}
@@ -805,7 +805,7 @@ const getEscapeTransform = (
       />
 
       {/* Drifting colour orbs */}
-      <div className="orb-drift absolute -left-24 top-1/4 w-[460px] h-[460px]">
+      {/* <div className="orb-drift absolute -left-24 top-1/4 w-[460px] h-[460px]">
   <div
     className="absolute inset-0 rounded-full bg-indigo-500/45 blur-[100px]"
     style={getEscapeTransform(
@@ -837,7 +837,7 @@ const getEscapeTransform = (
       260
     )}
   />
-</div>
+</div> */}
 
       {/* Cursor spotlight */}
       {!isTouch && (
@@ -849,9 +849,9 @@ const getEscapeTransform = (
             width: "72vmin",
             height: "72vmin",
             transform: "translate(-50%, -50%)",
-            background:
-              "radial-gradient(circle, rgba(99,102,241,0.16) 0%, rgba(99,102,241,0.05) 35%, transparent 60%)",
-            transition: "left 0.18s ease-out, top 0.18s ease-out",
+            // background:
+            //   "radial-gradient(circle, rgba(99,102,241,0.16) 0%, rgba(99,102,241,0.05) 35%, transparent 60%)",
+            // transition: "left 0.18s ease-out, top 0.18s ease-out",
           }}
         />
       )}

@@ -12,7 +12,7 @@ body {
 
 /* ── Reactive background motion ─────────────────────────────────────── */
 
-@keyframes drift-orb-1 {
+/* @keyframes drift-orb-1 {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
   50% { transform: translate3d(70px, -50px, 0) scale(1.12); }
 }
@@ -46,4 +46,28 @@ body {
   .orb-drift, .orb-drift-2, .orb-drift-3 {
     animation: none;
   }
+} */
+
+
+/* Custom Terminal Scrollbar */
+.terminal-scrollbar {
+  overflow-y: auto;
+  scrollbar-width: auto;
+}
+
+.terminal-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.terminal-scrollbar::-webkit-scrollbar-track {
+  background: #18181b;
+}
+
+.terminal-scrollbar::-webkit-scrollbar-thumb {
+  background: #7f1d1d;
+  border-radius: 999px;
+}
+
+.terminal-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #dc2626;
 }
