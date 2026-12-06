@@ -174,7 +174,7 @@ function TypingTerminal() {
     "├── Python · Django · REST API ",
     "└── Docker · Kubernetes · AWS",
     "echo $MOTTO",
-    "└── &quot;code is poetry that compiles&quot;",
+    '└── "code is poetry that compiles"',
   
   ];
   const [activeLine, setActiveLine] = useState("");
